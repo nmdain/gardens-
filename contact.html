@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="تواصل مع غاردنز - استفسارات عن الصناديق، طلبات مخصصة للشركات، أو أي استفسار عام. فريقنا جاهز للرد على أسئلتك.">
+    <title>غاردنز | تواصل معنا - استفسارات وطلبات</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .form-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        .info-card {
+            background: var(--beige);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 12px;
+        }
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .info-icon i {
+            font-size: 1.3rem;
+            color: var(--primary-green);
+        }
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .faq-question {
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+        .faq-answer {
+            color: #666;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        
+        /* رسائل الخطأ والنجاح */
+        .form-error {
+            border-color: #ff4444 !important;
+            background-color: #fff5f5 !important;
+        }
+        .error-text {
+            color: #ff4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+        .success-message-form {
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+        .success-message-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .error-message-form {
+            background: #ff4444;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+        .error-message-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">غاردنز <span>🌱</span></a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="boxes.html">الصناديق</a></li>
+                <li><a href="activities.html">الأنشطة</a></li>
+                <li><a href="contact.html" class="active">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: 60px 0;">
+        <div class="container">
+            <div class="hero-content">
+                <h1>تواصل معنا</h1>
+                <p>لديك سؤال؟ نحن هنا لمساعدتك. تواصل مع فريق غاردنز للحصول على معلومات عن الصناديق، الاشتراكات، أو أي استفسار آخر.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section section-light">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- نموذج الاتصال -->
+                <div class="form-card">
+                    <h3>أرسل لنا رسالة</h3>
+                    <p style="margin-bottom: 1.5rem;">سنرد عليك خلال 24 ساعة</p>
+                    
+                    <div id="formSuccessMessage" class="success-message-form">
+                        <i class="fas fa-check-circle"></i> تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.
+                    </div>
+                    <div id="formErrorMessage" class="error-message-form">
+                        <i class="fas fa-exclamation-circle"></i> <span id="errorMessageText">حدث خطأ، يرجى المحاولة مرة أخرى.</span>
+                    </div>
+                    
+                    <form id="contactForm">
+                        <div class="form-group" id="nameGroup">
+                            <label for="name">الاسم الكامل <span style="color: #ff4444;">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل">
+                            <span class="error-text" id="nameError"></span>
+                        </div>
+                        
+                        <div class="form-group" id="emailGroup">
+                            <label for="email">البريد الإلكتروني <span style="color: #ff4444;">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="example@email.com">
+                            <span class="error-text" id="emailError"></span>
+                        </div>
+                        
+                        <div class="form-group" id="phoneGroup">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+962 7 1234 5678">
+                            <span class="error-text" id="phoneError"></span>
+                        </div>
+                        
+                        <div class="form-group" id="subjectGroup">
+                            <label for="subject">نوع الاستفسار <span style="color: #ff4444;">*</span></label>
+                            <select id="subject" name="subject">
+                                <option value="">-- اختر نوع الاستفسار --</option>
+                                <option value="boxes">استفسار عن الصناديق</option>
+                                <option value="custom">طلب صندوق مخصص للشركات</option>
+                                <option value="subscription">استفسار عن الاشتراكات</option>
+                                <option value="activities">استفسار عن الأنشطة</option>
+                                <option value="other">استفسار عام</option>
+                            </select>
+                            <span class="error-text" id="subjectError"></span>
+                        </div>
+                        
+                        <div class="form-group" id="messageGroup">
+                            <label for="message">رسالتك <span style="color: #ff4444;">*</span></label>
+                            <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+                            <span class="error-text" id="messageError"></span>
+                        </div>
+                        
+                        <button type="button" id="submitContactBtn" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+
+                <!-- معلومات الاتصال -->
+                <div>
+                    <div class="info-card">
+                        <h3>معلومات الاتصال</h3>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <strong>العنوان</strong>
+                                <p>عمان، الأردن<br>شارع المدينة المنورة، مجمع الأعمال</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <strong>الهاتف</strong>
+                                <p>+962 7 1234 5678<br>+962 6 1234 5678</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <strong>البريد الإلكتروني</strong>
+                                <p>info@gardens.com<br>corporate@gardens.com (للطلبات المخصصة)</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <strong>ساعات العمل</strong>
+                                <p>الأحد - الخميس: 9:00 صباحاً - 6:00 مساءً<br>الجمعة والسبت: مغلق</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- قسم الصناديق المخصصة -->
+                    <div class="custom-box-section" style="margin-top: 1.5rem; background: var(--white); padding: 1.5rem; border-radius: 20px; border-right: 4px solid var(--primary-green);">
+                        <h3>🎁 صناديق مخصصة للشركات</h3>
+                        <p>هل تبحث عن هدايا مميزة لعملائك أو موظفيك؟ نقدم صناديق مخصصة حسب طلبك مع إمكانية إضافة شعار شركتك.</p>
+                        <ul style="margin: 1rem 0; padding-right: 1.5rem;">
+                            <li>صناديق هدايا للعملاء والموظفين</li>
+                            <li>اشتراكات موسمية للشركات بأسعار خاصة</li>
+                            <li>صناديق بكميات كبيرة مع خصومات</li>
+                            <li>إمكانية تخصيص المحتويات حسب رغبتك</li>
+                        </ul>
+                        <a href="mailto:corporate@gardens.com" class="btn btn-primary">تواصل مع فريق المبيعات</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأسئلة الشائعة -->
+            <div style="margin-top: 4rem;">
+                <div class="section-header">
+                    <h2>الأسئلة الشائعة</h2>
+                    <p>أجوبة على أكثر الأسئلة التي تصلنا</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            كيف يمكنني الاشتراك في أحد الصناديق؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            يمكنك الاشتراك من خلال صفحة الصناديق، أو الاتصال بنا مباشرة. نوفر خيارات اشتراك شهرية وفصلية وسنوية.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            ما هي تكاليف الشحن؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            الشحن مجاني لجميع الاشتراكات داخل الأردن. للطلبات خارج الأردن، يتم احتساب تكلفة الشحن حسب الموقع.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            هل يمكنني إلغاء الاشتراك في أي وقت؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            نعم، يمكنك إلغاء اشتراكك في أي وقت دون أي رسوم إضافية. يتم الإلغاء مع نهاية الفترة المدفوعة.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            هل المنتجات عضوية؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            نعم، جميع بذورنا ومنتجاتنا تأتي من مصادر عضوية ومستدامة. الصابون مصنوع يدوياً ولم يجر اختباره على الحيوانات.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            كيف يمكنني طلب صندوق مخصص للشركات؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            يمكنك التواصل معنا عبر البريد الإلكتروني corporate@gardens.com أو الاتصال على الرقم المخصص للشركات. فريقنا سيساعدك في تصميم الصندوق المناسب.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            هل يمكن المشاركة في الأنشطة دون اشتراك؟
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            نعم، بعض الأنشطة مثل مسابقات التصوير والمدونة مفتوحة للجميع. بعض الخدمات مثل محادثات المشورة المباشرة متاحة لمشتركي الصناديق.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>غاردنز</h4>
+                    <p>نقدم أفضل صناديق البستنة للمبتدئين والهواة، مع خدمات استشارية ومجتمع بستنة نابض بالحياة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="boxes.html">الصناديق</a></li>
+                        <li><a href="activities.html">الأنشطة</a></li>
+                        <li><a href="contact.html">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="boxes.html">صناديق الاشتراك</a></li>
+                        <li><a href="boxes.html">صناديق مخصصة للشركات</a></li>
+                        <li><a href="activities.html">استشارات البستنة</a></li>
+                        <li><a href="activities.html">دفتر النبات الرقمي</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@gardens.com</li>
+                        <li><i class="fas fa-phone"></i> +962 7 1234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> عمان، الأردن</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 غاردنز. جميع الحقوق محفوظة. تصميم موقع إلكتروني عصري للبستنة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         بوت المحادثة المتكامل
+    ============================================ -->
+    <div class="chatbot-button" id="chatbotButton" title="فتح المساعد الذكي">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-seedling"></i> مساعد غاردنز الذكي</h3>
+            <div>
+                <button class="close-chat" id="speakChatMessage" title="قراءة آخر رسالة" style="background: none; border: none; color: white; margin-left: 10px; cursor: pointer;"><i class="fas fa-volume-up"></i></button>
+                <button class="close-chat" id="closeChat" title="إغلاق" style="background: none; border: none; color: white; cursor: pointer;"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="welcome-message">
+                <p>🌱 <strong>مرحباً بك في غاردنز!</strong></p>
+                <p>أنا مساعدك الشخصي للبستنة. يمكنني مساعدتك في:</p>
+                <p>📦 معلومات عن الصناديق • 💰 الأسعار والاشتراكات<br>🎯 الأنشطة والمسابقات • 🌿 نصائح البستنة<br>🎁 طلب صناديق مخصصة • 📞 التواصل مع الدعم</p>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="اكتب سؤالك هنا...">
+            <button class="send-message" id="sendMessage" title="إرسال"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div style="padding: 8px; text-align: center; font-size: 0.7rem; color: #999; border-top: 1px solid #eee;">
+            <i class="fas fa-microphone-alt"></i> يمكنك النقر على أي رد لسماعه
+        </div>
+    </div>
+
+    <!-- شريط إمكانية الوصول -->
+    <div class="accessibility-toolbar">
+        <button class="accessibility-btn" id="accessibilityToggle" title="خيارات إمكانية الوصول"><i class="fas fa-universal-access"></i></button>
+        <button class="accessibility-btn" id="darkModeToggle" title="الوضع الداكن"><i class="fas fa-moon"></i></button>
+        <button class="accessibility-btn" id="readModeToggle" title="القراءة بصوت مرتفع"><i class="fas fa-volume-up"></i></button>
+        <button class="accessibility-btn" id="resetAccessibility" title="إعادة تعيين"><i class="fas fa-undo-alt"></i></button>
+    </div>
+    <div class="accessibility-menu" id="accessibilityMenu">
+        <div class="accessibility-menu-header">
+            <h4><i class="fas fa-universal-access"></i> إمكانية الوصول</h4>
+            <button class="close-menu" id="closeAccessibilityMenu"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="accessibility-menu-content">
+            <div class="menu-section">
+                <h5>📏 حجم الخط</h5>
+                <div class="font-controls">
+                    <button class="font-btn" data-size="small">صغير</button>
+                    <button class="font-btn" data-size="medium">عادي</button>
+                    <button class="font-btn" data-size="large">كبير</button>
+                    <button class="font-btn" data-size="xlarge">كبير جداً</button>
+                    <button class="font-btn" data-size="xxlarge">أكبر</button>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h5>🎨 وضع عمى الألوان</h5>
+                <div class="color-blind-options">
+                    <button class="color-blind-btn" data-mode="default">عادي</button>
+                    <button class="color-blind-btn" data-mode="protanopia">عمى أحمر-أخضر</button>
+                    <button class="color-blind-btn" data-mode="deuteranopia">عمى أحمر-أخضر (Deuteranopia)</button>
+                    <button class="color-blind-btn" data-mode="tritanopia">عمى أزرق-أصفر</button>
+                    <button class="color-blind-btn" data-mode="high-contrast">تباين عالي</button>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h5>🔊 القراءة بصوت مرتفع</h5>
+                <button class="font-btn" id="startReadingBtn" style="width:100%;margin-bottom:8px;"><i class="fas fa-play"></i> قراءة الصفحة</button>
+                <button class="font-btn" id="stopReadingBtn" style="width:100%;"><i class="fas fa-stop"></i> إيقاف القراءة</button>
+            </div>
+        </div>
+    </div>
+
+    <svg style="position: absolute; width: 0; height: 0; visibility: hidden;">
+        <defs>
+            <filter id="protanopia-filter"><feColorMatrix type="matrix" values="0.567,0.433,0,0,0,0.558,0.442,0,0,0,0,0.242,0.758,0,0,0,0,0,1,0"/></filter>
+            <filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625,0.375,0,0,0,0.7,0.3,0,0,0,0,0.3,0.7,0,0,0,0,0,1,0"/></filter>
+            <filter id="tritanopia-filter"><feColorMatrix type="matrix" values="0.95,0.05,0,0,0,0,0.433,0.567,0,0,0,0.475,0.525,0,0,0,0,0,1,0"/></filter>
+        </defs>
+    </svg>
+
+    <script>
+        // قائمة الجوال
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle) menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+        // الأسئلة الشائعة
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            answer.classList.toggle('active');
+            const icon = element.querySelector('i');
+            if (answer.classList.contains('active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+
+    <script>
+        // ============================================
+        // التحقق من صحة نموذج الاتصال (Validation)
+        // ============================================
+        
+        // عناصر النموذج
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const subjectSelect = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        const submitBtn = document.getElementById('submitContactBtn');
+        const formSuccessMessage = document.getElementById('formSuccessMessage');
+        const formErrorMessage = document.getElementById('formErrorMessage');
+        
+        // دوال التحقق
+        function validateName() {
+            const name = nameInput.value.trim();
+            const nameError = document.getElementById('nameError');
+            
+            if (!name) {
+                nameError.textContent = 'الرجاء إدخال الاسم الكامل';
+                nameInput.classList.add('form-error');
+                return false;
+            }
+            if (name.length < 3) {
+                nameError.textContent = 'الاسم يجب أن يكون 3 أحرف على الأقل';
+                nameInput.classList.add('form-error');
+                return false;
+            }
+            nameError.textContent = '';
+            nameInput.classList.remove('form-error');
+            return true;
+        }
+        
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            
+            if (!email) {
+                emailError.textContent = 'الرجاء إدخال البريد الإلكتروني';
+                emailInput.classList.add('form-error');
+                return false;
+            }
+            if (!emailRegex.test(email)) {
+                emailError.textContent = 'الرجاء إدخال بريد إلكتروني صحيح (مثال: name@example.com)';
+                emailInput.classList.add('form-error');
+                return false;
+            }
+            emailError.textContent = '';
+            emailInput.classList.remove('form-error');
+            return true;
+        }
+        
+        function validatePhone() {
+            const phone = phoneInput.value.trim();
+            const phoneError = document.getElementById('phoneError');
+            const phoneRegex = /^[\d\+\-\s\(\)]{8,20}$/;
+            
+            if (phone && !phoneRegex.test(phone)) {
+                phoneError.textContent = 'الرجاء إدخال رقم هاتف صحيح';
+                phoneInput.classList.add('form-error');
+                return false;
+            }
+            phoneError.textContent = '';
+            phoneInput.classList.remove('form-error');
+            return true;
+        }
+        
+        function validateSubject() {
+            const subject = subjectSelect.value;
+            const subjectError = document.getElementById('subjectError');
+            
+            if (!subject || subject === '') {
+                subjectError.textContent = 'الرجاء اختيار نوع الاستفسار';
+                subjectSelect.classList.add('form-error');
+                return false;
+            }
+            subjectError.textContent = '';
+            subjectSelect.classList.remove('form-error');
+            return true;
+        }
+        
+        function validateMessage() {
+            const message = messageInput.value.trim();
+            const messageError = document.getElementById('messageError');
+            
+            if (!message) {
+                messageError.textContent = 'الرجاء كتابة رسالتك';
+                messageInput.classList.add('form-error');
+                return false;
+            }
+            if (message.length < 10) {
+                messageError.textContent = 'الرسالة يجب أن تكون 10 أحرف على الأقل';
+                messageInput.classList.add('form-error');
+                return false;
+            }
+            if (message.length > 1000) {
+                messageError.textContent = 'الرسالة طويلة جداً (الحد الأقصى 1000 حرف)';
+                messageInput.classList.add('form-error');
+                return false;
+            }
+            messageError.textContent = '';
+            messageInput.classList.remove('form-error');
+            return true;
+        }
+        
+        // إخفاء الرسائل
+        function hideMessages() {
+            formSuccessMessage.classList.remove('active');
+            formErrorMessage.classList.remove('active');
+        }
+        
+        // إظهار رسالة خطأ عامة
+        function showErrorMessage(message) {
+            document.getElementById('errorMessageText').textContent = message;
+            formErrorMessage.classList.add('active');
+            setTimeout(() => {
+                formErrorMessage.classList.remove('active');
+            }, 5000);
+        }
+        
+        // إظهار رسالة نجاح
+        function showSuccessMessage() {
+            formSuccessMessage.classList.add('active');
+            setTimeout(() => {
+                formSuccessMessage.classList.remove('active');
+            }, 5000);
+        }
+        
+        // إعادة تعيين النموذج
+        function resetForm() {
+            nameInput.value = '';
+            emailInput.value = '';
+            phoneInput.value = '';
+            subjectSelect.value = '';
+            messageInput.value = '';
+            
+            // إزالة أخطاء الحقول
+            document.querySelectorAll('.form-error').forEach(el => el.classList.remove('form-error'));
+            document.querySelectorAll('.error-text').forEach(el => el.textContent = '');
+        }
+        
+        // التحقق من جميع الحقول
+        function validateAllFields() {
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isSubjectValid = validateSubject();
+            const isMessageValid = validateMessage();
+            
+            return isNameValid && isEmailValid && isPhoneValid && isSubjectValid && isMessageValid;
+        }
+        
+        // إرسال النموذج
+        function submitForm() {
+            // إخفاء أي رسائل سابقة
+            hideMessages();
+            
+            // التحقق من صحة جميع الحقول
+            if (!validateAllFields()) {
+                showErrorMessage('يرجى تصحيح الأخطاء في النموذج قبل الإرسال');
+                return;
+            }
+            
+            // جمع بيانات النموذج
+            const formData = {
+                name: nameInput.value.trim(),
+                email: emailInput.value.trim(),
+                phone: phoneInput.value.trim(),
+                subject: subjectSelect.value,
+                message: messageInput.value.trim(),
+                date: new Date().toLocaleString('ar-EG')
+            };
+            
+            console.log('تم إرسال البيانات:', formData);
+            
+            // عرض رسالة نجاح
+            showSuccessMessage();
+            
+            // إعادة تعيين النموذج
+            resetForm();
+        }
+        
+        // إضافة أحداث التحقق المباشر عند تغيير الحقول
+        if (nameInput) nameInput.addEventListener('input', validateName);
+        if (emailInput) emailInput.addEventListener('input', validateEmail);
+        if (phoneInput) phoneInput.addEventListener('input', validatePhone);
+        if (subjectSelect) subjectSelect.addEventListener('change', validateSubject);
+        if (messageInput) messageInput.addEventListener('input', validateMessage);
+        
+        // إضافة حدث النقر على زر الإرسال
+        if (submitBtn) submitBtn.addEventListener('click', submitForm);
+    </script>
+
+    <script>
+        // ============================================
+        // بوت المحادثة
+        // ============================================
+        (function() {
+            const chatbotButton = document.getElementById('chatbotButton');
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            const closeChat = document.getElementById('closeChat');
+            const speakChatMessage = document.getElementById('speakChatMessage');
+            const sendMessageBtn = document.getElementById('sendMessage');
+            const chatbotInput = document.getElementById('chatbotInput');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            let lastBotMessage = '';
+            const speechSynth = window.speechSynthesis;
+
+            const botResponses = {
+                'مرحبا': '🌱 مرحباً بك في غاردنز! كيف يمكنني مساعدتك؟',
+                'السلام عليكم': 'وعليكم السلام ورحمة الله! 🌿 أهلاً بك.',
+                'الصناديق': '📦 لدينا 3 صناديق: Oddbox ($29/شهر)، Flourish ($79/فصلية)، Cottage ($35/شهر)',
+                'oddbox': '🥕 Oddbox: خضروات غير طبيعية، مدونة أسبوعية، شحن أسبوعي، بذور. السعر: $29/شهر',
+                'flourish': '🌿 Flourish: 4 صناديق سنوياً، بذور مع صواني، علبة ري، صابون طبيعي. السعر: $79/فصلية',
+                'cottage': '🏡 Cottage: صندوق شهري، بذور زهور برية، بطاقات معلومات. السعر: $35/شهر',
+                'سعر': '💰 الأسعار: Oddbox $29/شهر، Flourish $79/فصلية، Cottage $35/شهر',
+                'نصائح': '🌿 نصائح: اسقِ النباتات صباحاً، استخدم تربة غنية، راقب الآفات',
+                'اتصال': '📞 تواصل: info@gardens.com | هاتف: +962 7 1234 5678',
+                'شكرا': '🌿 العفو! هل لديك سؤال آخر؟',
+                'مساعدة': '❓ اسأل عن: الصناديق، الأسعار، النصائح، الاتصال',
+                'default': '🌱 كيف يمكنني مساعدتك؟ اسأل عن الصناديق أو الأسعار أو النصائح.'
+            };
+
+            function getResponse(msg) {
+                const m = msg.toLowerCase().trim();
+                if (botResponses[m]) return botResponses[m];
+                if (m.includes('oddbox')) return botResponses['oddbox'];
+                if (m.includes('flourish')) return botResponses['flourish'];
+                if (m.includes('cottage')) return botResponses['cottage'];
+                if (m.includes('سعر') || m.includes('كم')) return botResponses['سعر'];
+                if (m.includes('نصيحة')) return botResponses['نصائح'];
+                if (m.includes('اتصال') || m.includes('هاتف')) return botResponses['اتصال'];
+                if (m.includes('شكر')) return botResponses['شكرا'];
+                return botResponses['default'];
+            }
+
+            function addMessage(text, isUser) {
+                const div = document.createElement('div');
+                div.className = `message ${isUser ? 'user' : 'bot'}`;
+                div.innerHTML = text;
+                if (!isUser) {
+                    const plain = text.replace(/<[^>]*>/g, '');
+                    lastBotMessage = plain;
+                    div.style.cursor = 'pointer';
+                    div.title = '🔊 انقر لسماع الرسالة';
+                    div.onclick = function() { 
+                        if (speechSynth) { 
+                            speechSynth.cancel(); 
+                            speechSynth.speak(new SpeechSynthesisUtterance(plain)); 
+                        } 
+                    };
+                }
+                chatbotMessages.appendChild(div);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            function showTyping() {
+                const typing = document.createElement('div');
+                typing.className = 'typing-indicator';
+                typing.id = 'typingIndicator';
+                typing.innerHTML = '<span></span><span></span><span></span>';
+                chatbotMessages.appendChild(typing);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            function hideTyping() { 
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) indicator.remove(); 
+            }
+
+            function sendMessage() {
+                const msg = chatbotInput.value.trim();
+                if (!msg) return;
+                addMessage(`<strong>أنت:</strong> ${msg.replace(/[<>]/g, '')}`, true);
+                chatbotInput.value = '';
+                showTyping();
+                setTimeout(function() {
+                    hideTyping();
+                    addMessage(getResponse(msg), false);
+                }, 500);
+            }
+
+            function readLast() { 
+                if (lastBotMessage && speechSynth) { 
+                    speechSynth.cancel(); 
+                    speechSynth.speak(new SpeechSynthesisUtterance(lastBotMessage)); 
+                } 
+            }
+            function toggleChat() { 
+                chatbotWindow.classList.toggle('active'); 
+                if (chatbotWindow.classList.contains('active')) chatbotInput.focus(); 
+            }
+
+            if (chatbotButton) chatbotButton.onclick = toggleChat;
+            if (closeChat) closeChat.onclick = toggleChat;
+            if (speakChatMessage) speakChatMessage.onclick = readLast;
+            if (sendMessageBtn) sendMessageBtn.onclick = sendMessage;
+            if (chatbotInput) chatbotInput.onkeypress = function(e) { 
+                if (e.key === 'Enter') sendMessage(); 
+            };
+            document.addEventListener('click', function(e) { 
+                if (chatbotWindow && !chatbotWindow.contains(e.target) && !chatbotButton?.contains(e.target) && chatbotWindow.classList.contains('active')) {
+                    chatbotWindow.classList.remove('active');
+                }
+            });
+            setTimeout(function() { 
+                if (chatbotMessages.children.length === 1) addMessage('👋 مرحباً! اسألني عن الصناديق أو الأسعار.', false); 
+            }, 500);
+        })();
+    </script>
+
+    <script>
+        // ============================================
+        // إمكانية الوصول
+        // ============================================
+        (function() {
+            const aToggle = document.getElementById('accessibilityToggle');
+            const aMenu = document.getElementById('accessibilityMenu');
+            const closeMenu = document.getElementById('closeAccessibilityMenu');
+            const darkToggle = document.getElementById('darkModeToggle');
+            const resetBtn = document.getElementById('resetAccessibility');
+            const startRead = document.getElementById('startReadingBtn');
+            const stopRead = document.getElementById('stopReadingBtn');
+            let isReading = false;
+            let currentSpeech = null;
+            const speech = window.speechSynthesis;
+
+            if (aToggle) aToggle.onclick = function(e) { e.stopPropagation(); aMenu.classList.toggle('active'); };
+            if (closeMenu) closeMenu.onclick = function() { aMenu.classList.remove('active'); };
+            document.addEventListener('click', function(e) { if (aMenu && !aMenu.contains(e.target) && !aToggle?.contains(e.target)) aMenu.classList.remove('active'); });
+
+            function setDark(enabled) {
+                if (enabled) { document.body.classList.add('dark-mode'); localStorage.setItem('darkMode', 'enabled'); if (darkToggle) darkToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+                else { document.body.classList.remove('dark-mode'); localStorage.setItem('darkMode', 'disabled'); if (darkToggle) darkToggle.innerHTML = '<i class="fas fa-moon"></i>'; }
+            }
+            if (localStorage.getItem('darkMode') === 'enabled') setDark(true);
+            if (darkToggle) darkToggle.onclick = function() { setDark(!document.body.classList.contains('dark-mode')); };
+
+            function setFont(size) {
+                document.body.classList.remove('font-small', 'font-medium', 'font-large', 'font-xlarge', 'font-xxlarge');
+                if (size !== 'medium') document.body.classList.add(`font-${size}`);
+                localStorage.setItem('fontSize', size);
+            }
+            if (localStorage.getItem('fontSize') && localStorage.getItem('fontSize') !== 'medium') setFont(localStorage.getItem('fontSize'));
+            document.querySelectorAll('.font-btn[data-size]').forEach(function(btn) { 
+                btn.onclick = function() { setFont(btn.getAttribute('data-size')); };
+            });
+
+            function setColorMode(mode) {
+                document.body.classList.remove('protanopia', 'deuteranopia', 'tritanopia', 'high-contrast');
+                if (mode !== 'default') document.body.classList.add(mode);
+                localStorage.setItem('colorBlindMode', mode);
+            }
+            if (localStorage.getItem('colorBlindMode') && localStorage.getItem('colorBlindMode') !== 'default') setColorMode(localStorage.getItem('colorBlindMode'));
+            document.querySelectorAll('.color-blind-btn').forEach(function(btn) {
+                btn.onclick = function() { 
+                    setColorMode(btn.getAttribute('data-mode')); 
+                    document.querySelectorAll('.color-blind-btn').forEach(function(b) { b.classList.remove('active'); }); 
+                    btn.classList.add('active'); 
+                };
+            });
+            const defaultMode = document.querySelector('.color-blind-btn[data-mode="default"]');
+            if (defaultMode && (!localStorage.getItem('colorBlindMode') || localStorage.getItem('colorBlindMode') === 'default')) defaultMode.classList.add('active');
+
+            function getPageText() {
+                const clone = document.body.cloneNode(true);
+                '.accessibility-toolbar, .accessibility-menu, .chatbot-window, .chatbot-button, .navbar, .footer, script, style'.split(',').forEach(function(s) { 
+                    clone.querySelectorAll(s).forEach(function(el) { el.remove(); }); 
+                });
+                return clone.innerText || clone.textContent;
+            }
+            function startReading() {
+                if (isReading) stopReading();
+                const text = getPageText();
+                if (!text.trim()) return;
+                if (speech.speaking) speech.cancel();
+                currentSpeech = new SpeechSynthesisUtterance(text);
+                currentSpeech.lang = 'ar-SA';
+                currentSpeech.rate = 0.9;
+                currentSpeech.onstart = function() { 
+                    isReading = true; 
+                    if (startRead) startRead.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري القراءة...'; 
+                };
+                currentSpeech.onend = function() { 
+                    isReading = false; 
+                    if (startRead) startRead.innerHTML = '<i class="fas fa-play"></i> قراءة الصفحة'; 
+                };
+                speech.speak(currentSpeech);
+            }
+            function stopReading() { 
+                if (speech.speaking || speech.pending) speech.cancel(); 
+                isReading = false; 
+                if (startRead) startRead.innerHTML = '<i class="fas fa-play"></i> قراءة الصفحة'; 
+            }
+            if (startRead) startRead.onclick = startReading;
+            if (stopRead) stopRead.onclick = stopReading;
+
+            if (resetBtn) resetBtn.onclick = function() { 
+                setDark(false); 
+                setFont('medium'); 
+                setColorMode('default'); 
+                stopReading(); 
+                document.querySelectorAll('.color-blind-btn').forEach(function(b) { b.classList.remove('active'); }); 
+                if (defaultMode) defaultMode.classList.add('active'); 
+                alert('✓ تم إعادة تعيين الإعدادات'); 
+            };
+
+            document.addEventListener('keydown', function(e) {
+                if (e.altKey && e.key === 'd') { e.preventDefault(); if (darkToggle) darkToggle.click(); }
+                if (e.altKey && e.key === 'a') { e.preventDefault(); if (aToggle) aToggle.click(); }
+                if (e.altKey && e.key === 'r') { e.preventDefault(); startReading(); }
+                if (e.key === 'Escape') { if (aMenu?.classList.contains('active')) aMenu.classList.remove('active'); if (isReading) stopReading(); }
+            });
+        })();
+    </script>
+</body>
+</html>
